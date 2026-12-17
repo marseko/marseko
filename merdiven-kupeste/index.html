@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merdiven Küpeşte Hesaplama</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <div>
+          <p class="eyebrow">YAPIMSAL HESAP ARACI</p>
+          <h1>Merdiven ve Küpeşte Hesaplama</h1>
+        </div>
+        <button id="printButton" class="secondary-button" type="button">PDF / Yazdır</button>
+      </header>
+
+      <section class="layout">
+        <form id="calculator" class="panel inputs" onsubmit="return false">
+          <div class="section-heading">
+            <h2>1. Ana Ölçüler</h2>
+          </div>
+          <div class="field-grid">
+            <label>
+              Kat yüksekliği (cm)
+              <input id="floorHeight" type="number" min="1" step="0.1" value="300" />
+            </label>
+            <label>
+              Basamak sayısı
+              <input id="stepCount" type="number" min="1" step="1" value="16" />
+            </label>
+            <label>
+              Merdiven eni (cm)
+              <input id="stairWidth" type="number" min="1" step="0.1" value="100" />
+            </label>
+            <label>
+              Basamak derinliği (cm)
+              <input id="treadDepth" type="number" min="1" step="0.1" value="26" />
+            </label>
+            <label>
+              Küpeşte yükseklik türü
+              <select id="railHeightType">
+                <option value="90">İç küpeşte / korkuluk (90 cm)</option>
+                <option value="100" selected>Dış kapalı çevre (100 cm)</option>
+                <option value="110">Özel küpeşte (110 cm)</option>
+              </select>
+            </label>
+            <label>
+              Maks. dikme aralığı (cm)
+              <input id="balusterSpacing" type="number" min="5" step="1" value="12" />
+            </label>
+            <label>
+              Dikme profili çap/en (cm)
+              <input id="balusterWidth" type="number" min="0.1" step="0.1" value="2" />
+            </label>
+            <label>
+              Profil ağırlığı (kg/m)
+              <input id="railWeight" type="number" min="0" step="0.01" value="3.5" />
+            </label>
+          </div>
+
+          <div class="section-heading with-action">
+            <h2>2. Ekler ve Arazi Segmentleri</h2>
+            <button id="addSegment" class="add-button" type="button">+ Ek Segment</button>
+          </div>
+          <div id="segmentList" class="segment-list"></div>
+        </form>
+
+        <aside class="panel results">
+          <div class="section-heading">
+            <h2>Hesap Sonuçları</h2>
+          </div>
+          <div id="status" class="status"></div>
+          <div class="result-grid">
+            <article>
+              <span>Basamak yüksekliği</span>
+              <strong id="rise">—</strong>
+            </article>
+            <article>
+              <span>Merdiven toplam yüksekliği</span>
+              <strong id="totalRise">—</strong>
+            </article>
+            <article>
+              <span>Toplam yatay uzunluk</span>
+              <strong id="run">—</strong>
+            </article>
+            <article>
+              <span>Merdiven eğimi</span>
+              <strong id="angle">—</strong>
+            </article>
+            <article>
+              <span>Adım ergonomisi 2r+d</span>
+              <strong id="ergonomics">—</strong>
+            </article>
+            <article>
+              <span>Eğik küpeşte uzunluğu</span>
+              <strong id="railLength">—</strong>
+            </article>
+            <article>
+              <span>Tahmini dikme sayısı</span>
+              <strong id="postCount">—</strong>
+            </article>
+            <article>
+              <span>Küpeşte profil ağırlığı</span>
+              <strong id="profileWeight">—</strong>
+            </article>
+          </div>
+
+          <figure class="diagram">
+            <svg viewBox="0 0 700 260" role="img" aria-label="Merdiven kesit diyagramı">
+              <g id="diagramStairs"></g>
+              <line id="diagramRail" x1="70" y1="40" x2="630" y2="220" class="rail-line" />
+              <text id="diagramRise" x="30" y="120">Yükseklik</text>
+              <text id="diagramRun" x="350" y="245">Yatay uzanım</text>
+            </svg>
+          </figure>
+
+          <div class="cut-list">
+            <h3>Kesim Özeti</h3>
+            <div id="cutSummary"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
